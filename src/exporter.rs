@@ -71,7 +71,8 @@ pub fn inspection_rows(store: &Store, masters: &Masters) -> Result<Vec<Vec<Strin
 /// 画面で見えているものを、まとめて CSV に出す。
 pub fn export_all(store: &Store, masters: &Masters, out_dir: &Path, today: NaiveDate) -> Result<Vec<PathBuf>> {
     let schedule = build_schedule(store, masters, today)?;
-    let outputs: Vec<(&str, &[&str], Vec<Vec<String>>)> = vec![
+    type Output<'a> = (&'a str, &'a [&'a str], Vec<Vec<String>>);
+    let outputs: Vec<Output> = vec![
         ("findings.csv", &FINDINGS_HEADER, findings_rows(&all_findings(store, masters)?)),
         ("missing_items.csv", &MISSING_HEADER, missing_rows(&all_missing(store, masters)?)),
         ("schedule.csv", &SCHEDULE_HEADER, schedule_rows(&schedule)),

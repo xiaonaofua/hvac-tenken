@@ -18,6 +18,7 @@ pub mod report;
 pub mod schedule;
 pub mod seed;
 pub mod selftest;
+pub mod state;
 
 use std::fmt;
 
