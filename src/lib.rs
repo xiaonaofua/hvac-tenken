@@ -12,6 +12,7 @@ pub mod draft;
 pub mod exporter;
 pub mod masters;
 pub mod model;
+pub mod paths;
 pub mod pdf;
 pub mod report;
 pub mod schedule;
