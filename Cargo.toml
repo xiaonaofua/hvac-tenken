@@ -1,0 +1,35 @@
+[package]
+name = "hvac-tenken"
+version = "0.2.0"
+edition = "2024"
+description = "点検報告アシスタント — 空調・冷凍冷蔵設備の保守点検向け現場報告ツール（Windows）"
+license = "MIT"
+
+[lib]
+name = "tenken"
+path = "src/lib.rs"
+
+[[bin]]
+name = "hvac-tenken"
+path = "src/main.rs"
+
+[[bin]]
+name = "tenken-cli"
+path = "src/bin/tenken-cli.rs"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+eframe = { version = "0.38.0", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow"] }
+egui_extras = "0.38.0"
+encoding_rs = "0.8"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+miniz_oxide = "0.9"
+rfd = "0.18.0"
+rusqlite = { version = "0.44", features = ["bundled"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
